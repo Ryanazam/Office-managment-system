@@ -13,7 +13,7 @@ export const SocketProvider = ({ children }) => {
     useEffect(() => {
         if (user) {
             // Connect to Socket.io server using the exact same host the frontend is using
-            const newSocket = io(import.meta.env.VITE_API_URL?.replace('/api', '') || `http://${window.location.hostname}:5002`, {
+            const newSocket = io(import.meta.env.VITE_API_URL?.replace('/api', '') || `http://${window.location.hostname}:import.meta.env.VITE_API_URL`, {
                 withCredentials: true,
             });
 

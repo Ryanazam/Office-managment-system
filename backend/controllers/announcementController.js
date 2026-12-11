@@ -9,7 +9,7 @@ exports.getAnnouncements = async (req, res) => {
         const announcements = await Announcement.find()
             .populate('authorId', 'name')
             .sort({ createdAt: -1 })
-            .limit(10); // Keep dashboard clean with last 10 notices
+            .limit(10); 
 
         res.status(200).json({ success: true, count: announcements.length, data: announcements });
     } catch (err) {

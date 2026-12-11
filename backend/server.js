@@ -6,7 +6,7 @@ const connectDB = require('./config/db');
 // Load env vars
 dotenv.config();
 
-// Route files
+
 // Route files
 const auth = require('./routes/authRoutes');
 const employees = require('./routes/employeeRoutes');
@@ -116,7 +116,7 @@ app.get('/', (req, res) => {
     res.send('Office Employee Management API is running...');
 });
 
-const PORT = process.env.PORT || 5002;
+const PORT = process.env.PORT || import.meta.env.VITE_API_URL;
 
 server.listen(PORT, () => {
     console.log(`Server running in ${process.env.NODE_ENV} mode on port ${PORT}`);

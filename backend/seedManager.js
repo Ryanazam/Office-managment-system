@@ -11,7 +11,7 @@ mongoose.connect(process.env.MONGO_URI);
 
 const seedAdmin = async () => {
     try {
-        await User.deleteMany({ email: 'admin@company.com' }); // Clear any existing
+        await User.deleteMany({ email: 'admin@company.com' }); 
 
         const adminUser = await User.create({
             name: 'System Admin',

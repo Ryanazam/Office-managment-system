@@ -32,8 +32,7 @@ exports.markAsRead = async (req, res, next) => {
             return res.status(404).json({ success: false, error: 'Notification not found' });
         }
 
-        // We aren't doing strict ownership checks here for role-based notifications to keep it simple,
-        // but ideally role-based notifications shouldn't be globally marked read by one user.
+       
         // For individual user notifications:
         notification.isRead = true;
         await notification.save();

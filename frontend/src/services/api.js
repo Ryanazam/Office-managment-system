@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-    baseURL: `http://${window.location.hostname}:5002/api`, // Dynamically point to whatever host user accessed
+    baseURL: `http://${window.location.hostname}:import.meta.env.VITE_API_URL/api`, // Dynamically point to whatever host user accessed
 });
 
 // Add a request interceptor to include the JWT token

@@ -34,21 +34,24 @@ const allowedOrigins = [
     process.env.FRONTEND_URL
 ].filter(Boolean);
 
-const corsOptions = {
-    origin: function (origin, callback) {
-        const isAllowed = !origin ||
-            origin.startsWith('http://localhost') ||
-            origin.startsWith('http://192.168.') ||
-            origin.startsWith('http://10.') ||
-            allowedOrigins.includes(origin);
+const checkOrigin = function (origin, callback) {
+    const isAllowed = !origin ||
+        origin.startsWith('http://localhost') ||
+        origin.startsWith('http://192.168.') ||
+        origin.startsWith('http://10.') ||
+        (origin.startsWith('https://office-managment-system') && origin.endsWith('.vercel.app')) ||
+        allowedOrigins.includes(origin);
 
-        if (isAllowed) {
-            callback(null, true);
-        } else {
-            callback(new Error('Not allowed by CORS'));
-        }
-    },
-    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    if (isAllowed) {
+        callback(null, true);
+    } else {
+        callback(new Error('Not allowed by CORS'));
+    }
+};
+
+const corsOptions = {
+    origin: checkOrigin,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
     credentials: true,
     optionsSuccessStatus: 200
@@ -58,19 +61,7 @@ app.use(cors(corsOptions));
 // Set up Socket.io
 const io = new Server(server, {
     cors: {
-        origin: function (origin, callback) {
-            const isAllowed = !origin ||
-                origin.startsWith('http://localhost') ||
-                origin.startsWith('http://192.168.') ||
-                origin.startsWith('http://10.') ||
-                allowedOrigins.includes(origin);
-
-            if (isAllowed) {
-                callback(null, true);
-            } else {
-                callback(new Error('Not allowed by CORS'));
-            }
-        },
+        origin: checkOrigin,
         methods: ["GET", "POST"],
         credentials: true
     }
@@ -116,7 +107,7 @@ app.get('/', (req, res) => {
     res.send('Office Employee Management API is running...');
 });
 
-const PORT = process.env.PORT || import.meta.env.VITE_API_URL;
+const PORT = process.env.PORT || 5002;
 
 server.listen(PORT, () => {
     console.log(`Server running in ${process.env.NODE_ENV} mode on port ${PORT}`);
